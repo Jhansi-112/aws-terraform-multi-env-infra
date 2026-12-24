@@ -62,7 +62,7 @@ I started from reference code, built my own repository, and changed and fixed it
 - The `dev` environment was deployed, tested and destroyed. The code is split into modules plus one folder per environment (`envs/dev`), so more environments can be added the same way.
 - I ran Terraform by hand from the terminal. Section 5 shows the exact Terraform and Git workflow I used.
 - It is a **learning project**. Every practice resource was destroyed after use.
-- I also tracked each step as a ticket in Jira by myself, for practice.
+- I tracked each step as a Jira ticket, assigned to myself, for practice.
 
 ---
 
@@ -1242,7 +1242,7 @@ aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names jb-app-d
 aws autoscaling describe-scaling-activities --auto-scaling-group-name jb-app-dev-asg --region ap-south-1 --max-items 6
 ```
 
-- **Found:** the group had desired 1, min 1, max 4 and one healthy server. The activity history (times are UTC, India is UTC + 5:30) showed that the **low CPU alarm** of the target tracking policy had reduced the count from 2 to 1.
+- **Found:** the group had desired 1, min 1, max 4 and one healthy server. The activity history (times are in UTC) showed that the **low CPU alarm** of the target tracking policy had reduced the count from 2 to 1.
 - **Not confirmed:** why the apply did not bring the count back to 2. I did not see a new launch between the scale-in and my CLI command.
 - **Temporary fix** (manual, outside Terraform, so it is a drift I noted):
 
@@ -1362,4 +1362,4 @@ Tips: build **one module at a time** like I did (Steps 5 to 8) so each plan is s
 
 ---
 
-<p align="center"><sub>Built and tested by Jhansi Bukke · Terraform · AWS · Hyderabad, India</sub></p>
+<p align="center"><sub>Built and tested by Jhansi Bukke · Terraform · AWS</sub></p>
