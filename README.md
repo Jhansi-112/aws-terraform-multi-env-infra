@@ -299,6 +299,8 @@ Every step has the same shape: **goal, theory, what I did, commands, result, scr
 
 ### Step 1: Tools and AWS access
 
+<p align="center"><img src="docs/diagrams/step-01-flow.svg" alt="Animated flow diagram for Step 1: Tools and AWS access" width="100%"></p>
+
 **Goal.** Get a safe workstation that can talk to AWS.
 
 **Theory.** Terraform needs an AWS identity. I did not use the root user. I made an IAM user `terraform-jb-user` for the CLI. It has `AdministratorAccess` because this is a learning account.
@@ -355,6 +357,8 @@ Notes: [docs/step-01](docs/step-01-environment-setup-and-aws-access.md)
 
 ### Step 2: Own Git repository
 
+<p align="center"><img src="docs/diagrams/step-02-flow.svg" alt="Animated flow diagram for Step 2: Own Git repository" width="100%"></p>
+
 **Goal.** Put the project in my own GitHub repository.
 
 **Theory.** Git saves versions of the code. `.gitignore` keeps state files, `.tfvars` files and `.terraform/` out of Git, because state can hold secrets. The file `.terraform.lock.hcl` is different: it records provider versions and **is** committed.
@@ -394,6 +398,8 @@ Notes: [docs/step-02](docs/step-02-source-code-and-git-repository.md)
 ---
 
 ### Step 3: Remote state backend
+
+<p align="center"><img src="docs/diagrams/step-03-flow.svg" alt="Animated flow diagram for Step 3: Remote state backend" width="100%"></p>
 
 **Goal.** Create the S3 bucket that will hold Terraform state for the other environments.
 
@@ -441,6 +447,8 @@ Notes: [docs/step-03](docs/step-03-remote-state-backend.md)
 
 ### Step 4: Network module
 
+<p align="center"><img src="docs/diagrams/step-04-flow.svg" alt="Animated flow diagram for Step 4: Network module" width="100%"></p>
+
 **Goal.** Review the network module and set the Availability Zones for Mumbai. Nothing is created in AWS in this step.
 
 **Theory.** A **public subnet** has a route to an internet gateway. A **private subnet** does not. A **NAT gateway** lets private subnets go out to the internet without being reachable from it. `count` makes several similar resources from one block. Modules share values through **outputs** (`vpc_id`, `public_subnet_ids`, `private_subnet_ids`).
@@ -477,6 +485,8 @@ Notes: [docs/step-04](docs/step-04-network-module-region.md)
 ---
 
 ### Step 5: Dev network deployment
+
+<p align="center"><img src="docs/diagrams/step-05-flow.svg" alt="Animated flow diagram for Step 5: Dev network deployment" width="100%"></p>
 
 **Goal.** Connect `envs/dev` to the S3 backend, deploy only the network module, verify it, and destroy it.
 
@@ -560,6 +570,8 @@ Notes: [docs/step-05](docs/step-05-dev-network-deployment.md)
 
 ### Step 6: Security module
 
+<p align="center"><img src="docs/diagrams/step-06-flow.svg" alt="Animated flow diagram for Step 6: Security module" width="100%"></p>
+
 **Goal.** Add an IAM role for the servers and security groups for the load balancer and the app.
 
 **Theory.** An **IAM role** gives a server temporary credentials, so no access keys are stored on it. An **instance profile** passes the role to EC2. A **security group** is a stateful firewall: reply traffic for an allowed connection is allowed automatically. **Least privilege** means only the access that is needed.
@@ -613,6 +625,8 @@ Notes: [docs/step-06](docs/step-06-security-module.md)
 
 ### Step 7: Load balancer module
 
+<p align="center"><img src="docs/diagrams/step-07-flow.svg" alt="Animated flow diagram for Step 7: Load balancer module" width="100%"></p>
+
 **Goal.** Add a public Application Load Balancer, a target group and an HTTP listener.
 
 **Theory.** A **listener** waits for requests on a port. A **target group** holds the servers that receive them. A **health check** decides whether a target can receive traffic.
@@ -661,6 +675,8 @@ Notes: [docs/step-07](docs/step-07-alb-module.md)
 ---
 
 ### Step 8: Compute module
+
+<p align="center"><img src="docs/diagrams/step-08-flow.svg" alt="Animated flow diagram for Step 8: Compute module" width="100%"></p>
 
 **Goal.** Create the app servers behind the load balancer, managed by an Auto Scaling Group with CPU-based scaling.
 
@@ -731,6 +747,8 @@ Notes: [docs/step-08](docs/step-08-compute-module.md)
 ---
 
 ### Step 9: App test and self-healing
+
+<p align="center"><img src="docs/diagrams/step-09-flow.svg" alt="Animated flow diagram for Step 9: App test and self-healing" width="100%"></p>
 
 **Goal.** Test the app through the load balancer and check that the Auto Scaling Group replaces a server that is terminated.
 
@@ -803,6 +821,8 @@ Notes: [docs/step-09](docs/step-09-app-verification.md)
 ---
 
 ### Step 10: State and locking
+
+<p align="center"><img src="docs/diagrams/step-10-flow.svg" alt="Animated flow diagram for Step 10: State and locking" width="100%"></p>
 
 **Goal.** Check where the state lives, compare it with AWS, and test state locking with two terminals.
 
@@ -885,6 +905,8 @@ Notes: [docs/step-10](docs/step-10-state-and-lock.md)
 
 ### Step 11: Drift demo
 
+<p align="center"><img src="docs/diagrams/step-11-flow.svg" alt="Animated flow diagram for Step 11: Drift demo" width="100%"></p>
+
 **Goal.** Make a change in AWS outside Terraform, see the effect, and use Terraform to detect and fix it.
 
 **Theory.** **Drift** means the real resources no longer match Terraform because someone changed them by hand. `terraform plan` refreshes the real state and shows the difference. Terraform does not fix drift by itself: I have to run `plan` and `apply`.
@@ -944,6 +966,8 @@ Notes: [docs/drift-demo](docs/drift-demo.md)
 ---
 
 ### Step 12: Terraform import
+
+<p align="center"><img src="docs/diagrams/step-12-flow.svg" alt="Animated flow diagram for Step 12: Terraform import" width="100%"></p>
 
 **Goal.** Bring a bucket that was created **outside** Terraform under Terraform management, without creating it again.
 
@@ -1024,6 +1048,8 @@ Notes: [docs/step-12](docs/step-12-terraform-import.md)
 
 ### Step 13: Destroy and clean up
 
+<p align="center"><img src="docs/diagrams/step-13-flow.svg" alt="Animated flow diagram for Step 13: Destroy and clean up" width="100%"></p>
+
 **Goal.** Remove the dev environment and prove nothing is left running.
 
 **Theory.** `terraform destroy` removes only what is in **that** state. Preview it first with `plan -destroy`. After destroy, check in AWS and not only in the Terraform output.
@@ -1068,6 +1094,8 @@ Notes: [docs/step-13](docs/step-13-destroy-and-cleanup.md)
 ---
 
 ### Step 14: Standalone and state migration
+
+<p align="center"><img src="docs/diagrams/step-14-flow.svg" alt="Animated flow diagram for Step 14: Standalone and state migration" width="100%"></p>
 
 **Goal.** Build one web server with a single-folder setup (no modules), start with local state, then move the state to S3.
 
