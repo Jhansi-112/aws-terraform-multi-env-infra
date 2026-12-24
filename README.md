@@ -1,4 +1,4 @@
-<h1 align="center">AWS Terraform Multi-Environment Infrastructure</h1>
+<p align="center"><img src="docs/diagrams/banner.svg" alt="AWS Terraform Multi-Environment Infrastructure: VPC, ALB, Auto Scaling and S3 remote state, built step by step" width="100%"></p>
 
 <p align="center">
 A production-style AWS network, load balancer and auto scaling setup, built with <b>Terraform modules</b> and <b>remote state in S3</b>.<br>
@@ -27,9 +27,10 @@ Built, tested, broken on purpose, fixed and destroyed again, step by step.
 8. [Security](#8-security)
 9. [Clean up](#9-clean-up)
 10. [How to reproduce this project](#10-how-to-reproduce-this-project)
-11. [Limits and next improvements](#11-limits-and-next-improvements)
 
 ---
+
+<p align="center"><img src="docs/diagrams/sec-overview.svg" alt="1. Overview" width="100%"></p>
 
 ## 1. Overview
 
@@ -56,18 +57,26 @@ I started from reference code, built my own repository, and changed and fixed it
 | State backend | S3 bucket with versioning, encryption and public access blocked. Locking with an S3 lock file (`use_lockfile = true`) |
 | Naming | every resource starts with `jb-` |
 
-### Scope: what is and is not in this repo
+### Scope
 
-- **Only the `dev` environment was deployed.** The repo name says "multi-env" because the code is split into modules plus one folder per environment (`envs/dev`). Adding `envs/prod` is the next step (see [limits](#11-limits-and-next-improvements)).
-- **There is no CI/CD pipeline in this project.** I ran Terraform by hand from the terminal. Section 5 shows the exact workflow I used.
-- It is a **learning project**, not a production system. Every practice resource was destroyed after use.
+- The `dev` environment was deployed, tested and destroyed. The code is split into modules plus one folder per environment (`envs/dev`), so more environments can be added the same way.
+- I ran Terraform by hand from the terminal. Section 5 shows the exact Terraform and Git workflow I used.
+- It is a **learning project**. Every practice resource was destroyed after use.
 - I also tracked each step as a ticket in Jira by myself, for practice.
 
 ---
 
+<p align="center"><img src="docs/diagrams/sec-architecture.svg" alt="2. Architecture" width="100%"></p>
+
 ## 2. Architecture
 
 ### 2.1 Dev environment (30 resources)
+
+The moving dots show requests (orange and pink), health checks (green) and outbound traffic through the NAT gateway (amber, dashed).
+
+<p align="center"><img src="docs/diagrams/architecture-request-flow.svg" alt="Animated diagram: a user request goes through the internet gateway to the load balancer, then to one of two servers in private subnets. Servers reach the internet only through the NAT gateway." width="100%"></p>
+
+Same design as a simple diagram:
 
 ```mermaid
 flowchart LR
@@ -140,6 +149,8 @@ VPC, public subnet, internet gateway, route table, route table association, secu
 
 ---
 
+<p align="center"><img src="docs/diagrams/sec-stack.svg" alt="3. Tech stack" width="100%"></p>
+
 ## 3. Tech stack
 
 | Area | Tools |
@@ -152,6 +163,8 @@ VPC, public subnet, internet gateway, route table, route table association, secu
 | Server OS | Amazon Linux 2023, small Python web server run by `systemd` |
 
 ---
+
+<p align="center"><img src="docs/diagrams/sec-structure.svg" alt="4. Repository structure" width="100%"></p>
 
 ## 4. Repository structure
 
@@ -193,7 +206,13 @@ aws-terraform-multi-env-infra/
 
 ---
 
+<p align="center"><img src="docs/diagrams/sec-workflow.svg" alt="5. How I worked: workflow and notes" width="100%"></p>
+
 ## 5. How I worked: workflow and notes
+
+### 5.0 The big picture: code to cloud
+
+<p align="center"><img src="docs/diagrams/flow-code-to-cloud.svg" alt="Animated diagram: I write Terraform code in VS Code, push it to GitHub, run Terraform commands against AWS, and keep the state in an S3 bucket." width="100%"></p>
 
 ### 5.1 Terraform workflow (used in every step)
 
@@ -232,7 +251,7 @@ git push
 
 ### 5.3 Where each step changed the code
 
-There is no pipeline, so this table shows **what I wrote or changed, and where**.
+This table shows **what I wrote or changed in each step, and where**.
 
 | Step | What changed | Files |
 |---|---|---|
@@ -253,7 +272,11 @@ There is no pipeline, so this table shows **what I wrote or changed, and where**
 
 ---
 
+<p align="center"><img src="docs/diagrams/sec-steps.svg" alt="6. Step-by-step build" width="100%"></p>
+
 ## 6. Step-by-step build
+
+<p align="center"><img src="docs/diagrams/build-journey.svg" alt="Animated timeline of the 14 build steps" width="100%"></p>
 
 Every step has the same shape: **goal, theory, what I did, commands, result, screenshots**. In the screenshots the account ID, user ID, email and public IPs are hidden.
 
@@ -278,7 +301,7 @@ Every step has the same shape: **goal, theory, what I did, commands, result, scr
 
 **Goal.** Get a safe workstation that can talk to AWS.
 
-**Theory.** Terraform needs an AWS identity. I did not use the root user. I made an IAM user `terraform-jb-user` for the CLI. It has `AdministratorAccess` because this is a learning account. In a company I would use least privilege and temporary credentials (IAM roles or IAM Identity Center).
+**Theory.** Terraform needs an AWS identity. I did not use the root user. I made an IAM user `terraform-jb-user` for the CLI. It has `AdministratorAccess` because this is a learning account.
 
 **What I did**
 
@@ -1156,6 +1179,8 @@ Notes: [docs/step-14](docs/step-14-standalone.md)
 
 ---
 
+<p align="center"><img src="docs/diagrams/sec-errors.svg" alt="7. Errors and troubleshooting" width="100%"></p>
+
 ## 7. Errors and troubleshooting
 
 Everything that went wrong, what caused it, and how I fixed it. These are real problems from my own runs.
@@ -1233,6 +1258,8 @@ After `terraform init -migrate-state`, my old local `terraform.tfstate` stayed o
 
 ---
 
+<p align="center"><img src="docs/diagrams/sec-security.svg" alt="8. Security" width="100%"></p>
+
 ## 8. Security
 
 - No access keys or passwords are in the code or the notes.
@@ -1242,13 +1269,13 @@ After `terraform init -migrate-state`, my old local `terraform.tfstate` stayed o
 - Dev servers are in private subnets with no public IP. Port 8080 is open only to the load balancer security group.
 - The IAM role of the servers can read only one secret and write only to its own log path.
 - Standalone has no SSH rule. Its port 80 is open to the internet for the practice page only.
-- Both setups use **HTTP only**. The dev ALB security group allows 443, but there is no 443 listener yet.
 - `.terraform.lock.hcl` is committed to record provider versions.
 - Before each push I scanned the notes: `grep -nE 'AKIA|ASIA|[0-9]{12}|arn:aws|@gmail'` (no output = clean). I never used `git add .`.
 - In the screenshots the account ID, user ID, email and public IP addresses are hidden.
-- For a company I would use temporary credentials and least-privilege permissions for the Terraform identity, not `AdministratorAccess`.
 
 ---
+
+<p align="center"><img src="docs/diagrams/sec-cleanup.svg" alt="9. Clean up" width="100%"></p>
 
 ## 9. Clean up
 
@@ -1263,6 +1290,8 @@ I destroyed the practice resources at the end of each session:
 Kept on purpose: the state bucket, the lock table, the secret in Secrets Manager and the IAM user. They are not part of the dev state. If you build this yourself, remove them at the end too (empty the versioned bucket before deleting it).
 
 ---
+
+<p align="center"><img src="docs/diagrams/sec-reproduce.svg" alt="10. How to reproduce this project" width="100%"></p>
 
 ## 10. How to reproduce this project
 
@@ -1302,22 +1331,6 @@ terraform destroy
 ```
 
 Tips: build **one module at a time** like I did (Steps 5 to 8) so each plan is small and easy to read. Always run `terraform plan` first and read the summary before you type `yes`.
-
----
-
-## 11. Limits and next improvements
-
-These are ideas. I have **not** built or tested them in this project.
-
-- A `prod` environment in `envs/prod` with its own state key
-- HTTPS with a certificate and a 443 listener, and redirect HTTP to HTTPS
-- One NAT gateway per Availability Zone, so an AZ failure does not cut outbound access
-- A golden image (AMI) built with Packer, so new servers need less start-up work
-- A decision on how Terraform should treat the Auto Scaling desired count (for example `ignore_changes` on `desired_capacity`, or `min_size = 2` to always keep two servers)
-- Safer target group replacement (`create_before_destroy` with `name_prefix`) so a port change can replace it cleanly
-- Import blocks (Terraform 1.5 or newer) instead of the `terraform import` command
-- CI/CD with GitHub Actions and OIDC, so no stored keys
-- Least-privilege permissions for the Terraform identity
 
 ---
 
