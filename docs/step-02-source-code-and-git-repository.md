@@ -92,19 +92,3 @@ The grep command gives no output when nothing matches.
 - The .terraform folder is not committed
 - The .terraform.lock.hcl file is different: it records
   provider versions and should be committed
-
-## 8. Interview questions
-**Why should state files not be committed to Git?**
-State can contain sensitive data. I keep environment state
-in a remote S3 backend with restricted access.
-
-**What is a Terraform module?**
-A reusable group of Terraform configuration files.
-
-**Why use a separate folder for each environment?**
-Each environment can have its own configuration and its own
-backend state key. This project deploys the dev environment.
-
-**Did you write all the code from the beginning?**
-I started from reference code, built my own repository, and
-made changes and fixes for my AWS setup.

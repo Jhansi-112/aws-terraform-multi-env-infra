@@ -168,26 +168,3 @@ Possible improvement (not tested): use ignore_changes
 for desired_capacity, so Terraform does not reset the
 count chosen by Auto Scaling. To always keep two
 servers, set the minimum to 2 in the code.
-
-## 13. Interview questions
-**Tell me about a problem you troubleshot.**
-terraform apply timed out because it wanted 2 healthy
-instances and found 1. I checked the ASG capacity and
-its activity history. The history showed that a low CPU
-alarm had earlier reduced the count from 2 to 1. For
-testing, I set the minimum to 2 and got 2 healthy
-targets. I could not confirm why that apply failed to
-reach 2.
-
-**How did you prove load balancing?**
-Requests to one ALB address got replies from two
-different servers.
-
-**What happens if an app server is terminated?**
-In my test the ASG launched a replacement, and later
-both targets were healthy.
-
-**EC2 status check vs target health check?**
-EC2 status checks test the instance and the system under
-it. The target health check tests the app response on
-the configured port and path.

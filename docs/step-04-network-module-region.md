@@ -91,21 +91,3 @@ git status
 | Outputs | 3 |
 | AZ change commit | 1 file, 1 insertion, 1 deletion |
 | Git status before adding notes | Clean |
-
-## 9. Interview questions
-**What does count do?**
-It creates several instances from one block. I use
-count.index to pick the AZ and CIDR for each subnet.
-
-**Why use a name_prefix variable?**
-I can reuse the module with different names. With
-jb-app-dev, the VPC name tag is jb-app-dev-vpc.
-
-**Why only one NAT gateway?**
-To reduce cost in a practice setup. If its AZ fails,
-private subnets can lose outbound internet access. For
-production I would plan for an AZ failure.
-
-**How do modules share values?**
-A module exposes outputs, and the root module passes
-them to other modules as inputs.

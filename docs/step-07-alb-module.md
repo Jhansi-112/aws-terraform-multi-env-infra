@@ -83,24 +83,3 @@ curl -i "http://$(terraform output -raw alb_dns_name)"
 The listener forwards to the target group, but compute
 was not deployed. The target group had no app servers
 to receive the request.
-
-## 11. Interview questions
-**Why is the ALB in public subnets?**
-It is internet-facing, so users can reach it. The app
-servers are designed to run in private subnets.
-
-**What is the difference between a listener and a
-target group?**
-The listener receives requests on a port. The target
-group holds the backends that get those requests.
-
-**Why use health checks?**
-So the ALB can send traffic to healthy targets.
-
-**What does a 503 from an ALB tell you here?**
-There was no registered target for the request. I would
-check the targets in the target group.
-
-**What would you improve?**
-Add an HTTPS listener with a certificate and redirect
-HTTP to HTTPS.

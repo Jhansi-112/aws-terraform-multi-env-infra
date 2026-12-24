@@ -95,25 +95,3 @@ they were destroyed after Step 05.
 | Problem | Fix |
 |---|---|
 | A temporary secret ARN value was used while security was off | Put the real ARN in terraform.tfvars before applying security |
-
-## 11. Interview questions
-**Why use an IAM role instead of access keys on EC2?**
-A role gives temporary credentials that AWS rotates, so
-no long-term keys need to be stored on the server.
-
-**How did you apply least privilege?**
-Log access is limited to this project's log path and
-secret access to one secret. The Session Manager
-messaging statement uses all resources (*).
-
-**How is the app port protected?**
-Port 8080 accepts traffic only from the ALB security
-group. There is no inbound rule from the internet.
-
-**What does stateful mean for a security group?**
-Reply traffic for an allowed connection is allowed
-automatically.
-
-**What would you improve?**
-Add HTTPS with a certificate and a listener on 443, and
-limit outbound traffic to what the app needs.

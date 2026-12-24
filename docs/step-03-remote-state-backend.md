@@ -81,24 +81,3 @@ terraform plan -var="state_bucket_name=jb-tfstate-aps1-d14j2"
 | Problem | Fix |
 |---|---|
 | Bucket name with capital letters was rejected | Used lowercase letters |
-
-## 9. Interview questions
-**Why is a bootstrap step needed?**
-The S3 bucket must exist before another configuration can
-use it as its backend.
-
-**Why enable versioning on the state bucket?**
-It helps me recover an older state version if the state is
-damaged or changed by mistake.
-
-**What does "No changes" in a plan mean?**
-Terraform found no changes needed to make the managed
-resources match the configuration.
-
-**What if the local bootstrap state is lost?**
-The AWS resources still exist, but Terraform loses its
-record of them. I would restore a backup or import them.
-
-**What would you improve?**
-Enable prevent_destroy on the state bucket, store the
-bootstrap state safely, and limit access to the bucket.

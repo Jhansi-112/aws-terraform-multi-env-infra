@@ -98,29 +98,3 @@ app is tested through the load balancer in Step 09.
 | Fix | Increased the grace period to 120 seconds |
 
 The replay used the fixed code with 120 seconds.
-
-## 10. Interview questions
-**Launch template vs Auto Scaling Group?**
-The template says how to create a server. The ASG
-decides how many run and where.
-
-**Why use private subnets for app servers?**
-They get no public IP. App traffic is allowed only from
-the ALB security group.
-
-**How do private servers reach the internet?**
-Outbound traffic goes through the NAT gateway.
-
-**Grace period vs warm-up?**
-The grace period delays health based replacement of a
-new server. Warm-up delays counting its metrics for
-the scaling policy.
-
-**Can the server count change by itself?**
-Yes. The policy can scale between 1 and 4 based on
-average CPU.
-
-**What would you improve?**
-Bake the app into an image with Packer so new servers
-need less setup at start-up. Use more than one NAT
-gateway for better availability.

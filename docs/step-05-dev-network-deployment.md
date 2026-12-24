@@ -101,22 +101,3 @@ the network after practice. The state bucket remains.
 | Problem | Fix |
 |---|---|
 | Required app_secret_arn blocked plan while security was off | Used a temporary value, then the real ARN before applying security |
-
-## 11. Interview questions
-**Where do you run Terraform in a module setup?**
-In the root module, here envs/dev. It calls the child
-modules and passes values to them.
-
-**Why check the plan before apply?**
-To see what will be added, changed or destroyed.
-
-**Why run plan again after apply?**
-To confirm no further changes are needed.
-
-**What does destroy remove?**
-The resources managed in that state. The backend bucket
-is managed separately, so it remained.
-
-**Why is terraform.tfvars not committed here?**
-It holds my local values, including a secret ARN. The
-secret value itself stays in AWS Secrets Manager.
